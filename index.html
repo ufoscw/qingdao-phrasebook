@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8102e">
+  <title>칭다오 문구집</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>칭다오 문구집</h1>
+    <div class="top-actions">
+      <button id="btn-favs" class="icon-btn" aria-pressed="false" aria-label="즐겨찾기 보기">☆</button>
+      <button id="btn-add" class="icon-btn" aria-label="문구 추가">＋</button>
+    </div>
+  </header>
+  <nav id="tabs" class="tabs" role="tablist"></nav>
+  <p id="voice-hint" class="hint" hidden>음성이 없어요. 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 중국어를 받아 주세요.</p>
+  <main id="list" class="list"></main>
+  <div id="fav-share-wrap" class="fav-share" hidden>
+    <button id="btn-share-favs" class="wide-btn">즐겨찾기 전체 공유</button>
+  </div>
+
+  <dialog id="big" class="big">
+    <button class="close" data-close aria-label="닫기">✕</button>
+    <div id="big-zh" class="big-zh"></div>
+    <div id="big-hangul" class="big-hangul"></div>
+    <div id="big-ko" class="big-ko"></div>
+    <div class="big-actions">
+      <button id="big-play" class="wide-btn">🔊 듣기</button>
+      <button id="big-slow" class="wide-btn ghost">🐢 천천히</button>
+    </div>
+  </dialog>
+
+  <dialog id="edit" class="sheet">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-title">문구 추가</h2>
+      <label>카테고리<select name="cat" id="f-cat"></select></label>
+      <label>한국어 뜻<input name="ko" id="f-ko" required autocomplete="off" placeholder="예: 물 좀 주세요"></label>
+      <label>중국어 <small>(파파고에서 복사해 붙여 넣기)</small><textarea name="zh" id="f-zh" required rows="2" placeholder="例: 请给我一杯水"></textarea></label>
+      <div class="preview">
+        <div id="p-hangul" class="p-hangul">한글 발음이 여기에 나와요</div>
+        <div id="p-pinyin" class="p-pinyin"></div>
+        <button type="button" id="p-play" class="small-btn">🔊 들어보기</button>
+      </div>
+      <label>한글 발음 직접 고치기 <small>(비우면 자동)</small><input name="hangul" id="f-hangul" autocomplete="off"></label>
+      <div class="form-actions">
+        <button type="button" id="f-delete" class="danger" hidden>삭제</button>
+        <button type="button" id="f-share" class="ghost" hidden>공유</button>
+        <span class="spacer"></span>
+        <button type="button" data-close class="ghost">취소</button>
+        <button type="submit" id="f-save">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="import" class="sheet">
+    <h2>공유받은 문구</h2>
+    <ul id="import-list" class="import-list"></ul>
+    <div class="form-actions">
+      <span class="spacer"></span>
+      <button type="button" data-close class="ghost">취소</button>
+      <button type="button" id="import-ok">추가</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
