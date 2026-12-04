@@ -288,3 +288,8 @@ document.querySelectorAll('dialog').forEach((d) => {
 
 render();
 checkImport();
+
+// ---------- 오프라인 ----------
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => { /* 오프라인 캐시 없이도 동작 */ });
+}
