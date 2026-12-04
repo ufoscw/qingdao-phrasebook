@@ -1,5 +1,5 @@
-// 오프라인 캐시. 파일을 바꾸면 CACHE 버전을 올린다.
-const CACHE = 'qp-v1';
+// 오프라인 캐시. 파일을 바꾸면 npm run stamp 로 CACHE 이름을 갱신한다(테스트가 확인).
+const CACHE = 'qp-6666e16e';
 const ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

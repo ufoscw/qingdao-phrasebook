@@ -5,8 +5,13 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const sw = readFileSync('sw.js', 'utf8');
 const assets = JSON.parse(sw.match(/const ASSETS = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
 
-test('cache name is versioned', () => {
-  assert.match(sw, /const CACHE = 'qp-v\d+'/);
+test('cache name matches content hash (run npm run stamp)', async () => {
+  const { assetHash } = await import('../scripts/stamp-sw.mjs');
+  assert.equal(sw.match(/const CACHE = '([^']+)'/)[1], `qp-${assetHash(assets)}`);
+});
+
+test('precache bypasses HTTP cache', () => {
+  assert.match(sw, /cache: 'reload'/);
 });
 
 test('every precached asset exists', () => {

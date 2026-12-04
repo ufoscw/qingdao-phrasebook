@@ -61,3 +61,12 @@ test('mergeImported skips duplicates by cat+zh', () => {
   assert.equal(r2.added, 1); assert.equal(r2.list.length, 2);
   assert.equal(r2.list[1].user, true); assert.match(r2.list[1].id, /^u-/);
 });
+
+test('review fixes: natural phrases present', () => {
+  const zh = BASE_PHRASES.map((p) => p.zh);
+  assert.ok(!zh.some((z) => z.includes('丈夫')), 'no 太太（丈夫）');
+  for (const z of ['我们是夫妻，一起来的', '收件人手机尾号是这个', '我来取快递，收件人是我', '快递一共有五箱', '快递箱也请帮我和行李一起寄存', '我们去国际出发', '出境边检往哪里走？']) {
+    assert.ok(zh.includes(z), z);
+  }
+  assert.ok(!BASE_PHRASES.some((p) => p.ko === '오늘 밤 몇 시 비행기예요'));
+});

@@ -196,8 +196,12 @@ function openEdit(p = null) {
 }
 $('btn-add').addEventListener('click', () => openEdit());
 
-function persistUser() {
-  if (!store.saveUser(state.user)) toast('저장하지 못했어요 (저장 공간을 확인해 주세요)');
+const SAVE_FAIL = '저장하지 못했어요 (저장 공간을 확인해 주세요)';
+/** 저장 성공 시에만 okMsg 토스트, 실패 시 실패 토스트. 결과 반환 */
+function persistUser(okMsg) {
+  const ok = store.saveUser(state.user);
+  toast(ok ? okMsg : SAVE_FAIL);
+  return ok;
 }
 
 $('edit-form').addEventListener('submit', (e) => {
@@ -212,11 +216,10 @@ $('edit-form').addEventListener('submit', (e) => {
   } else {
     state.user = [...state.user, { id: newId(), user: true, ...data }];
   }
-  persistUser();
   $('edit').close();
   state.favMode = false; state.tab = data.cat; writeTab(data.cat);
   render();
-  toast(state.editing ? '수정했어요' : '추가했어요');
+  persistUser(state.editing ? '수정했어요' : '추가했어요');
 });
 
 $('f-delete').addEventListener('click', () => {
@@ -224,11 +227,10 @@ $('f-delete').addEventListener('click', () => {
   if (!p || !confirm('이 문구를 삭제할까요?')) return;
   state.user = state.user.filter((u) => u.id !== p.id);
   state.favs.delete(p.id);
-  persistUser();
   store.saveFavs([...state.favs]);
   $('edit').close();
   render();
-  toast('삭제했어요');
+  persistUser('삭제했어요');
 });
 
 // ---------- 공유 ----------
@@ -252,12 +254,29 @@ $('btn-favs').addEventListener('click', () => { state.favMode = !state.favMode; 
 // ---------- 가져오기 ----------
 function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* 무시 */ } }
 
+const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const extractPayload = (text) => (String(text).match(/#import=([A-Za-z0-9_-]+)/) || [])[1];
+
 function checkImport() {
   const m = location.hash.match(/^#import=(.*)$/);
   if (!m) return;
-  const items = decodeShare(m[1]);
+  const link = location.href;
   clearHash();
-  if (!items) { toast('잘못된 공유 링크예요'); return; }
+  showImport(m[1], link);
+}
+
+/** payload 미리보기. link가 있고 사파리(홈 화면 앱 밖)면 앱으로 옮기는 안내를 보여 준다 */
+function showImport(payload, link = null) {
+  const items = decodeShare(payload);
+  if (!items) { toast('잘못된 공유 링크예요'); return false; }
+  const outside = !!link && !isStandalone();
+  $('import-outside').hidden = !outside;
+  $('import-ok').textContent = outside ? '사파리에만 추가' : '추가';
+  $('import-copy').hidden = !outside;
+  $('import-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $('import-copy').textContent = '복사했어요 ✓'; }
+    catch { prompt('이 링크를 복사하세요', link); }
+  };
   state.pendingImport = items;
   $('import-list').replaceChildren(...items.map((p) => {
     const li = document.createElement('li');
@@ -267,17 +286,27 @@ function checkImport() {
     return li;
   }));
   $('import').showModal();
+  return true;
 }
 $('import-ok').addEventListener('click', () => {
   const { list, added } = mergeImported(state.user, state.pendingImport ?? []);
   state.user = list;
   state.pendingImport = null;
-  persistUser();
   $('import').close();
   render();
-  toast(added ? `${added}개 추가했어요` : '이미 있는 문구예요');
+  persistUser(added ? `${added}개 추가했어요` : '이미 있는 문구예요');
 });
 window.addEventListener('hashchange', checkImport);
+
+// 앱 안에서 공유 링크 붙여넣기 (홈 화면 앱은 링크를 직접 받지 못한다)
+$('btn-paste').addEventListener('click', () => { $('edit').close(); $('paste-text').value = ''; $('paste').showModal(); });
+$('paste-ok').addEventListener('click', () => {
+  const payload = extractPayload($('paste-text').value);
+  if (!payload) { $('paste-error').hidden = false; return; }
+  $('paste-error').hidden = true;
+  $('paste').close();
+  showImport(payload);
+});
 
 // ---------- 다이얼로그 닫기 ----------
 document.querySelectorAll('dialog').forEach((d) => {
@@ -291,5 +320,12 @@ checkImport();
 
 // ---------- 오프라인 ----------
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => { /* 오프라인 캐시 없이도 동작 */ });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js').then((reg) => {
+    // 홈 화면 앱은 재실행 없이 재개되므로, 화면에 돌아올 때마다 새 버전을 확인
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => { /* 오프라인 캐시 없이도 동작 */ });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) { toast('새 버전을 받았어요. 다시 불러올게요'); setTimeout(() => location.reload(), 1200); }
+  });
 }

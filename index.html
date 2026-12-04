@@ -41,8 +41,9 @@
   </dialog>
 
   <dialog id="edit" class="sheet">
-    <form id="edit-form" method="dialog">
+    <form id="edit-form" method="dialog" class="sheet-body">
       <h2 id="edit-title">문구 추가</h2>
+      <button type="button" id="btn-paste" class="small-btn paste-btn">🔗 공유받은 링크 붙여넣기</button>
       <label>카테고리<select name="cat" id="f-cat"></select></label>
       <label>한국어 뜻<input name="ko" id="f-ko" required autocomplete="off" placeholder="예: 물 좀 주세요"></label>
       <label>중국어 <small>(파파고에서 복사해 붙여 넣기)</small><textarea name="zh" id="f-zh" required rows="2" placeholder="例: 请给我一杯水"></textarea></label>
@@ -63,12 +64,31 @@
   </dialog>
 
   <dialog id="import" class="sheet">
-    <h2>공유받은 문구</h2>
-    <ul id="import-list" class="import-list"></ul>
-    <div class="form-actions">
-      <span class="spacer"></span>
-      <button type="button" data-close class="ghost">취소</button>
-      <button type="button" id="import-ok">추가</button>
+    <div class="sheet-body">
+      <h2>공유받은 문구</h2>
+      <ul id="import-list" class="import-list"></ul>
+      <div id="import-outside" class="hint" hidden>
+        지금은 <b>사파리</b>에서 열렸어요. 홈 화면 앱에 넣으려면 ① 아래 <b>링크 복사</b> → ② 홈 화면의 칭다오 문구 앱 열기 → ③ <b>＋</b> → <b>공유받은 링크 붙여넣기</b>.
+        <button type="button" id="import-copy" class="wide-btn">링크 복사</button>
+      </div>
+      <div class="form-actions">
+        <span class="spacer"></span>
+        <button type="button" data-close class="ghost">취소</button>
+        <button type="button" id="import-ok">추가</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="paste" class="sheet">
+    <div class="sheet-body">
+      <h2>공유받은 링크 붙여넣기</h2>
+      <label>카톡 등으로 받은 링크를 길게 눌러 붙여 넣으세요<textarea id="paste-text" rows="3" placeholder="https://...#import=..."></textarea></label>
+      <p id="paste-error" class="hint" hidden>링크에서 문구를 찾지 못했어요. 링크 전체를 붙여 넣어 주세요.</p>
+      <div class="form-actions">
+        <span class="spacer"></span>
+        <button type="button" data-close class="ghost">취소</button>
+        <button type="button" id="paste-ok">가져오기</button>
+      </div>
     </div>
   </dialog>
 
