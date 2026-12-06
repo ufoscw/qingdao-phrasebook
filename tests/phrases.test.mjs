@@ -70,3 +70,9 @@ test('review fixes: natural phrases present', () => {
   }
   assert.ok(!BASE_PHRASES.some((p) => p.ko === '오늘 밤 몇 시 비행기예요'));
 });
+
+test('every base phrase has English', async () => {
+  const { BASE_PHRASES } = await import('../data/phrases.js');
+  const missing = BASE_PHRASES.filter((p) => !p.en?.trim()).map((p) => p.zh);
+  assert.deepEqual(missing, []);
+});

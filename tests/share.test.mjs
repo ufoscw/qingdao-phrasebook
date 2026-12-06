@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { encodeShare, decodeShare } from '../lib/share.js';
 
 test('round trip keeps fields', () => {
-  const p = [{ id: 'u-1', cat: '호텔', ko: '택배 5박스 찾으러 왔어요', zh: '我来取五个快递箱', hangul: '워 라이', user: true }];
+  const p = [{ id: 'u-1', cat: '호텔', ko: '택배 5박스 찾으러 왔어요', zh: '我来取五个快递箱', en: 'Picking up 5 boxes', hangul: '워 라이', user: true }];
   const s = encodeShare(p);
   assert.match(s, /^[A-Za-z0-9_-]+$/);
-  assert.deepEqual(decodeShare(s), [{ cat: '호텔', ko: '택배 5박스 찾으러 왔어요', zh: '我来取五个快递箱', hangul: '워 라이' }]);
+  assert.deepEqual(decodeShare(s), [{ cat: '호텔', ko: '택배 5박스 찾으러 왔어요', zh: '我来取五个快递箱', en: 'Picking up 5 boxes', hangul: '워 라이' }]);
 });
 
 test('invalid input returns null', () => {

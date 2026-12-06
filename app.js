@@ -101,6 +101,7 @@ function cardFor(p) {
   main.setAttribute('aria-label', `${p.ko} 듣기`);
   const line = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; return d; };
   main.append(line('ko', p.ko), line('zh', p.zh), line('hangul', r.hangul), line('pinyin', r.pinyin));
+  if (p.en) main.append(line('en', p.en));
   main.addEventListener('click', () => speak(p.zh, false, card));
   card.append(main);
 
@@ -161,6 +162,7 @@ function openBig(p) {
   $('big-zh').textContent = p.zh;
   $('big-hangul').textContent = r.hangul;
   $('big-ko').textContent = p.ko;
+  $('big-en').textContent = p.en ?? '';
   $('big').showModal();
 }
 $('big-zh').addEventListener('click', () => bigPhrase && speak(bigPhrase.zh));
@@ -189,6 +191,7 @@ function openEdit(p = null) {
   $('f-ko').value = p?.ko ?? '';
   $('f-zh').value = p?.zh ?? '';
   $('f-hangul').value = p?.hangul ?? '';
+  $('f-en').value = p?.en ?? '';
   $('f-delete').hidden = !p;
   $('f-share').hidden = !p;
   updatePreview();
@@ -210,7 +213,8 @@ $('edit-form').addEventListener('submit', (e) => {
   const zh = $('f-zh').value.trim();
   if (!ko || !zh) { toast('한국어 뜻과 중국어를 입력해 주세요'); return; }
   const hangul = $('f-hangul').value.trim();
-  const data = { cat: fCat.value, ko, zh, ...(hangul ? { hangul } : {}) };
+  const en = $('f-en').value.trim();
+  const data = { cat: fCat.value, ko, zh, ...(en ? { en } : {}), ...(hangul ? { hangul } : {}) };
   if (state.editing) {
     state.user = state.user.map((u) => (u.id === state.editing.id ? { id: u.id, user: true, ...data } : u));
   } else {
