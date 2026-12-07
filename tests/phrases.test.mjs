@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CATEGORIES, BASE_PHRASES } from '../data/phrases.js';
 import { allPhrases, withReading, newId, mergeImported } from '../lib/phrases.js';
 
-const ORDER = ['기본', '입국심사', '공항 도착', '이동', '호텔', '산책', '식당', '칭다오', '결제·쇼핑', '귀국', '긴급'];
+const ORDER = ['기본', '짧은 말', '입국심사', '공항 도착', '이동', '호텔', '산책', '식당', '칭다오', '결제·쇼핑', '귀국', '긴급'];
 
 test('categories fixed order', () => {
   assert.deepEqual(CATEGORIES.map((c) => c.id), ORDER);
@@ -19,7 +19,7 @@ test('base phrases valid', () => {
   }
   for (const c of ORDER) {
     const n = BASE_PHRASES.filter((p) => p.cat === c).length;
-    assert.ok(n >= 8 && n <= 20, `${c}: ${n}`);
+    assert.ok(n >= 8 && n <= (c === '짧은 말' ? 40 : 20), `${c}: ${n}`);
   }
 });
 

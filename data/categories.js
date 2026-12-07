@@ -1,6 +1,7 @@
 // 카테고리 순서 고정 (spec)
 export const CATEGORIES = [
   { id: '기본', label: '기본', icon: '💬' },
+  { id: '짧은 말', label: '짧은 말', icon: '⚡' },
   { id: '입국심사', label: '입국심사', icon: '🛂' },
   { id: '공항 도착', label: '공항 도착', icon: '🛬' },
   { id: '이동', label: '이동', icon: '🚕' },
