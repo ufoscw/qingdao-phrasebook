@@ -1,5 +1,5 @@
 // 오프라인 캐시. 파일을 바꾸면 npm run stamp 로 CACHE 이름을 갱신한다(테스트가 확인).
-const CACHE = 'qp-f47157fa';
+const CACHE = 'qp-caa0e2c2';
 const ASSETS = [
   './',
   './index.html',

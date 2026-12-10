@@ -122,6 +122,8 @@ const RAW = {
     ['짐이 많아서 큰 차로 불러 주세요', '东西比较多，请帮我叫一辆大一点的车', "I have a lot of things. Please call a bigger car"],
     ['와이파이 비밀번호가 뭐예요?', 'WiFi密码是多少？', "What's the Wi-Fi password?"],
     ['짐 찾을게요', '我来取行李', "I'm here to pick up my luggage"],
+    ['택배 뜯을 칼 좀 빌릴 수 있나요?', '可以借一下小刀吗？我要拆快递', "Could I borrow a small knife? I need to open my parcels"],
+    ['다 쓰고 바로 돌려 드릴게요', '用完马上归还', "I'll give it right back"],
   ],
   '산책': [
     ['여기 어떻게 가요?', '请问这里怎么走？', "How do I get here?"],
